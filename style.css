@@ -1,0 +1,246 @@
+/* ========= CSS Reset & Base ========= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #0f1226;
+  /* Neon gradient background */
+  background:
+    radial-gradient(1200px 600px at 10% 0%, #00f5d4 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, #ff0a54 0%, transparent 55%),
+    radial-gradient(1000px 700px at 50% 120%, #845ef7 0%, #111323 70%);
+  background-color: #111323;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+
+h1 {
+  font-size: 3rem;
+  color: #fff;
+  text-align: center;
+  animation: neon-glow 1.5s ease-in-out infinite alternate;
+  text-shadow:
+    0 0 8px #0ff,
+    0 0 16px #0ff,
+    0 0 24px #7c3aed,
+    0 0 32px #7c3aed,
+    0 0 40px #ff0a54;
+}
+
+@keyframes neon-glow {
+  from {
+    text-shadow:
+      0 0 4px #0ff,
+      0 0 8px #0ff,
+      0 0 12px #7c3aed,
+      0 0 16px #7c3aed,
+      0 0 20px #ff0a54;
+  }
+  to {
+    text-shadow:
+      0 0 12px #0ff,
+      0 0 24px #0ff,
+      0 0 36px #7c3aed,
+      0 0 48px #7c3aed,
+      0 0 60px #ff0a54;
+  }
+}
+
+h1 span {
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.4;
+  }
+}
+
+
+
+
+/* ========= Wrapper card (glassmorphism) ========= */
+div > div:first-child,  /* form container */
+div > div:nth-child(2) { /* list container */
+  width: min(720px, 92vw);
+}
+
+form, .list {
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+/* ========= Form ========= */
+form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  color: #0f1226;
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  outline: none;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .08s ease;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 8px 18px rgba(17,19,35,0.18);
+}
+input::placeholder { color: #6b7280; }
+
+input:focus-visible {
+  border-color: #7c3aed;
+  box-shadow:
+    0 0 0 4px rgba(124, 58, 237, .25),
+    0 10px 24px rgba(17,19,35,.22);
+}
+
+/* ========= Add button (neon) ========= */
+.btn {
+  --on: #00e5ff;
+  --off: #7c3aed;
+  padding: 14px 18px;
+  min-width: 140px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  border: 0;
+  border-radius: 14px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--off), #ff2d95 60%);
+  cursor: pointer;
+  box-shadow:
+    0 0 14px rgba(255,45,149,.35),
+    0 10px 22px rgba(17,19,35,.35);
+  transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 18px rgba(255,45,149,.45),
+    0 16px 28px rgba(17,19,35,.42);
+  filter: saturate(115%);
+}
+
+.btn:active:not(:disabled) { transform: translateY(0); }
+
+.btn:disabled {
+  cursor: not-allowed;
+  filter: grayscale(.4) brightness(.9);
+  opacity: .7;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(0,229,255,.35),
+    0 0 0 8px rgba(124,58,237,.25),
+    0 16px 28px rgba(17,19,35,.42);
+}
+
+/* ========= List ========= */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px;
+  margin: 10px 6px;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.8), rgba(255,255,255,.55));
+  box-shadow:
+    0 12px 24px rgba(17,19,35,.25),
+    inset 0 1px 0 rgba(255,255,255,.6);
+  transition: transform .12s ease, box-shadow .2s ease;
+}
+
+.list li:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 30px rgba(17,19,35,.32),
+    inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+/* Text node inside <li> inherits this style */
+.list li *:first-child, .list li {
+  font-size: 16px;
+  color: #0f1226;
+}
+
+/* Delete button (pill) */
+.list li button {
+  --danger: #ef4444;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--danger), #b91c1c);
+  cursor: pointer;
+  box-shadow:
+    0 8px 18px rgba(239,68,68,.35),
+    inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.list li button:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 24px rgba(239,68,68,.45),
+    inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+.list li button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(239,68,68,.35),
+    0 0 0 8px rgba(255,255,255,.45),
+    0 12px 24px rgba(239,68,68,.45);
+}
+
+/* ========= Tiny flair animations ========= */
+@keyframes glow {
+  from { box-shadow: 0 0 0 0 rgba(124,58,237,.0); }
+  to   { box-shadow: 0 0 24px 6px rgba(124,58,237,.25); }
+}
+
+input:focus-visible { animation: glow .6s ease-out both; }
+
+/* ========= Responsive ========= */
+@media (max-width: 520px) {
+  form { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+}
+
+/* ========= Reduced motion preference ========= */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
